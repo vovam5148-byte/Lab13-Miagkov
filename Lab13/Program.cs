@@ -93,3 +93,16 @@ void Withdraw(double balance, double amount) {
 class NegativeBalanceException : Exception {
     public NegativeBalanceException(string message) : base(message) { }
 }
+Console.WriteLine();
+Console.WriteLine("=== Безопасный доступ к массиву ===");
+
+try {
+    int[] items = { 10, 20, 30, 40, 50 };
+    Console.Write("Введите индекс (0-4): ");
+    int index = int.Parse(Console.ReadLine()!);
+    Console.WriteLine($"Значение: {items[index]}");
+} catch (FormatException) {
+    Console.WriteLine("Ошибка: это не число");
+} catch (IndexOutOfRangeException) {
+    Console.WriteLine("Ошибка: такого индекса нет");
+}
