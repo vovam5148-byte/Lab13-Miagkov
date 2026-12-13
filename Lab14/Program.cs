@@ -74,3 +74,15 @@ File.WriteAllText(filePath, "Отчёт находится в подпапке d
 
 Console.WriteLine($"Путь к файлу: {filePath}");
 Console.WriteLine(File.ReadAllText(filePath));
+Console.WriteLine();
+Console.WriteLine("=== Подсчёт строк и слов ===");
+
+string[] noteLines = File.ReadAllLines("notes.txt");
+int words = 0;
+
+foreach (string row in noteLines) {
+    words += row.Split(' ').Length;
+}
+
+Console.WriteLine($"Строк: {noteLines.Length}");
+Console.WriteLine($"Слов: {words}");
